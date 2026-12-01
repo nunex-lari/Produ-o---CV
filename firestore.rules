@@ -1,0 +1,103 @@
+rules_version = '2';
+
+// Regras de segurança do Painel de Produção USET.
+// Quem controla o que cada pessoa pode ver e alterar é ESTE arquivo (o site só obedece).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // >>> TROQUE pelos e-mails reais dos administradores, em letras minúsculas.
+    // >>> Precisam ser os mesmos do arquivo public/firebase-config.js.
+    function adminEmails() {
+      return ['larissa_fcncavalcante@hotmail.com', 'vinicius.santos.dgn@gmail.com'];
+    }
+
+    function signedIn() { return request.auth != null; }
+
+    // Administrador = e-mail da lista acima E e-mail já verificado (evita que alguém crie a conta com o e-mail do chefe).
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in adminEmails();
+    }
+
+    function userPath() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+
+    // Funcionário aprovado pelo administrador.
+    function approved() {
+      return isAdmin() || (signedIn() && exists(userPath()) && get(userPath()).data.ok == true);
+    }
+
+    function validFuncs(l) {
+      return l is list && l.size() <= 5 && l.hasOnly(['imp', 'las', 'adh', 'sep', 'con']);
+    }
+
+    // Auxiliares para conferir a mudança de status de UMA etapa do item.
+    function keep(n, o, j, i) { return j >= o.size() || j == i || n[j] == o[j]; }
+    function before(o, j, i) { return j >= i || o[j] == 'feito'; }
+
+    // Funcionário só pode mudar o status da etapa da função dele, e só quando o item está nessa etapa:
+    // Pendente → Em andamento, Em andamento → Feito ou Recusado, e na Conferência também Pendente → Feito.
+    function stepUpdate() {
+      let o = resource.data.s;
+      let n = request.resource.data.s;
+      let st = resource.data.steps;
+      let i = request.resource.data.lastStep;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'lastStep', 'updatedAt'])
+        && n is list && n.size() == o.size()
+        && i is int && i >= 0 && i < st.size()
+        && st[i] in get(userPath()).data.funcs
+        && keep(n, o, 0, i) && keep(n, o, 1, i) && keep(n, o, 2, i) && keep(n, o, 3, i) && keep(n, o, 4, i)
+        && before(o, 0, i) && before(o, 1, i) && before(o, 2, i) && before(o, 3, i)
+        && ((o[i] == 'pend' && n[i] == 'and')
+            || (o[i] == 'and' && n[i] in ['feito', 'rec'])
+            || (o[i] == 'pend' && n[i] == 'feito' && st[i] == 'con'));
+    }
+
+    // Contas: cada pessoa cria a própria conta (sempre aguardando aprovação). Só o admin aprova, edita ou remove.
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'funcs', 'ok', 'admin', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.ok == false
+        && request.resource.data.admin == false
+        && validFuncs(request.resource.data.funcs);
+      allow update, delete: if isAdmin();
+    }
+
+    // Eventos, stands, materiais e histórico de refações: todos os aprovados veem, só o admin altera.
+    match /events/{id} {
+      allow read: if approved();
+      allow write: if isAdmin();
+    }
+    match /stands/{id} {
+      allow read: if approved();
+      allow write: if isAdmin();
+    }
+    match /materials/{id} {
+      allow read: if approved();
+      allow write: if isAdmin();
+    }
+    match /refs/{id} {
+      allow read: if approved();
+      allow write: if isAdmin();
+    }
+
+    // Itens: admin faz tudo; funcionário só muda o status da etapa da função dele.
+    match /items/{id} {
+      allow read: if approved();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (approved() && stepUpdate());
+    }
+
+    // Pedidos de refação/recusa: qualquer aprovado pede; só o admin vê, autoriza ou nega.
+    match /requests/{id} {
+      allow create: if approved()
+        && request.resource.data.byUid == request.auth.uid
+        && request.resource.data.kind in ['refacao', 'recusa'];
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
