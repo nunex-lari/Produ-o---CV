@@ -26,7 +26,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--hd);color:#fff;overflow:hidden}
 .hdr::after{content:"";position:absolute;right:-30px;top:-46px;width:120px;height:120px;background:rgba(255,255,255,.07);border-radius:0 0 60px 60px;transform:skewX(-12deg);pointer-events:none}
 .hdr .top{max-width:1040px;margin:0 auto;padding:10px 20px;min-height:62px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;position:relative;z-index:1}
-.logo{height:28px;width:auto;display:block;cursor:pointer}
+.logo{height:28px;width:auto;display:block;cursor:pointer}.logo:focus-visible{outline:3px solid rgba(255,255,255,.7);outline-offset:4px;border-radius:4px}
 .nav{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.12);border-radius:14px;padding:4px}
 .nav button{border:none;background:transparent;font:700 16px Rajdhani,system-ui,sans-serif;padding:7px 16px;border-radius:10px;color:rgba(255,255,255,.85);display:inline-flex;align-items:center;gap:4px}
 .nav button:hover{background:rgba(255,255,255,.12)}.nav button.on{background:#fff;color:var(--g)}
