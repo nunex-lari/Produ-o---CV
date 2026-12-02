@@ -219,6 +219,8 @@ function startUser(u){const adm=ADMINS.includes(String(u.email).toLowerCase());
   if(!d.ok&&!adm){S.me=null;stopData();S.screen='wait';render();return}
   const was=!!S.me;S.me={id:u.uid,...d,admin:adm,funcs:adm?[]:(d.funcs||[])};
   if(!was){S.screen='home';S.tab='all'}startData();render()},e=>{console.error(e);S.screen='wait';S.msg=errMsg(e);render()})}
+// Se o navegador abriu uma cópia antiga da página, atualiza o visual com a versão publicada.
+(async()=>{try{const st=document.querySelector('style');if(!st||location.protocol=='file:')return;const t=await fetch('/index.html',{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/<style>([\s\S]*?)<\/style>/);if(m&&m[1].trim()!==st.textContent.trim())st.textContent=m[1]}catch(e){}})();
 (async()=>{const C=window.FIREBASE_CONFIG;if(!C||!C.apiKey||/COLE|SUA_/i.test(C.apiKey)){S.screen='setup';render();return}
  try{const V='10.12.2',B=`https://www.gstatic.com/firebasejs/${V}/`;const [A0,A1,A2]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);FB={...A0,...A1,...A2};
   const app=FB.initializeApp(C);auth=FB.getAuth(app);
