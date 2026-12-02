@@ -12,7 +12,7 @@ Painel web da **comunicação visual da Uset** (empresa de stands modulares para
 
 | O que mudou | Como vai para o ar |
 |---|---|
-| `public/*` (site) | `git push` na `main` → GitHub Actions (`.github/workflows/firebase-deploy.yml`) publica no Hosting sozinho em ~1 min. O segredo `FIREBASE_SERVICE_ACCOUNT` já está configurado. |
+| `public/*` (site) | `git push` na `main` → GitHub Actions (`.github/workflows/firebase-deploy.yml`) publica no Hosting sozinho em ~1 min. O segredo `FIREBASE_SERVICE_ACCOUNT` já está configurado. Se o push não disparar o Actions (acontece com envios feitos por token de app), dispare à mão: `gh api -X POST repos/nunex-lari/Produ-o---CV/actions/workflows/firebase-deploy.yml/dispatches -f ref=main`. |
 | `firestore.rules` | **Não** vai pelo Actions. Publique com `firebase deploy --only firestore:rules` ou cole no Console (Firestore → Regras → Publicar). Publique as regras **antes** do site quando o site depender delas. |
 
 Depois de publicar, confira se a versão nova está no ar com `fetch('/app.js',{cache:'no-store'})` e procure algum trecho novo. O `firebase.json` manda `Cache-Control: no-cache` em tudo, e o `app.js` recarrega o `<style>` do `index.html` se o navegador abriu uma cópia antiga.
