@@ -76,6 +76,22 @@ h2,h3{margin:0}
 .fb>span:first-child,label,.lbl{font-size:13px;font-weight:700;text-transform:uppercase;color:var(--mu)}
 .fb select{flex:1;min-width:160px;margin:0}
 .gate{display:flex;flex-direction:column;align-items:center;padding-top:48px}.gate .hd{flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:26px}.gate .hd .vbar{display:none}.gate .hd p{max-width:440px}.gate .pnl{width:100%;max-width:440px!important}.gate .pnl form .row{justify-content:center}.gate .err{text-align:center}
+/* login com degradê */
+.gw{min-height:100vh;min-height:100dvh;display:flex;background:linear-gradient(155deg,#3a8a52 0%,#256136 42%,#163b21 100%);position:relative;overflow:hidden}
+.gw::before{content:"";position:absolute;right:-90px;top:-140px;width:420px;height:420px;background:rgba(255,255,255,.07);border-radius:0 0 210px 210px;transform:skewX(-12deg);pointer-events:none}
+.gw::after{content:"";position:absolute;left:-120px;bottom:-200px;width:460px;height:460px;background:rgba(0,0,0,.08);border-radius:230px 230px 0 0;transform:skewX(-12deg);pointer-events:none}
+.gw .gate{margin:auto;width:100%;max-width:1040px;padding:48px 16px 32px;position:relative;z-index:1}
+.glogo{height:42px;width:auto;margin-bottom:26px}
+.gw .big{color:#fff}.gw .hd p{color:rgba(255,255,255,.86)}
+.gw .pnl{border:0;box-shadow:0 18px 48px rgba(0,0,0,.28);padding:22px 26px}
+.gw .foot{color:rgba(255,255,255,.72);margin-top:30px}
+/* análise de refações */
+.pnl-t select{width:auto;min-height:36px;margin:0;font-size:15px;text-transform:none;font-weight:600;color:var(--tx)}
+.an{margin-top:6px}.sub{font-size:13px;font-weight:700;text-transform:uppercase;color:var(--mu);margin:16px 0 2px}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--bd)}.hr:last-child{border-bottom:0}
+.hr>b{font-size:18px}.hn{font-size:22px;font-weight:700;white-space:nowrap}.hn small{font-size:13px;color:var(--mu);font-weight:600;margin-left:6px}
+.hbar{grid-column:1/-1;height:8px;background:var(--gl);border-radius:5px;overflow:hidden}.hbar i{display:block;height:100%;border-radius:5px}
+.hr .tg{grid-column:1/-1;margin-top:2px}
 .foot{text-align:center;font-size:15px;color:var(--mu);margin-top:36px}
 
 /* botões */
