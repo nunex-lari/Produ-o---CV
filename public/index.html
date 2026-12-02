@@ -19,6 +19,7 @@
 *{box-sizing:border-box;min-width:0}html{color-scheme:only light}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:500 17px/1.35 Rajdhani,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:16}
+body:has(.gw){background:#1d4f2b}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 /* cabeçalho com navegação em pílula */
@@ -77,11 +78,9 @@ h2,h3{margin:0}
 .fb select{flex:1;min-width:160px;margin:0}
 .gate{display:flex;flex-direction:column;align-items:center;padding-top:48px}.gate .hd{flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:26px}.gate .hd .vbar{display:none}.gate .hd p{max-width:440px}.gate .pnl{width:100%;max-width:440px!important}.gate .pnl form .row{justify-content:center}.gate .err{text-align:center}
 /* login com degradê */
-.gw{min-height:100vh;min-height:100dvh;display:flex;background:linear-gradient(155deg,#3a8a52 0%,#256136 42%,#163b21 100%);position:relative;overflow:hidden}
-.gw::before{content:"";position:absolute;right:-90px;top:-140px;width:420px;height:420px;background:rgba(255,255,255,.07);border-radius:0 0 210px 210px;transform:skewX(-12deg);pointer-events:none}
-.gw::after{content:"";position:absolute;left:-120px;bottom:-200px;width:460px;height:460px;background:rgba(0,0,0,.08);border-radius:230px 230px 0 0;transform:skewX(-12deg);pointer-events:none}
+.gw{min-height:100vh;min-height:100dvh;display:flex;background:#1d4f2b;position:relative;overflow:hidden}
 .gw .gate{margin:auto;width:100%;max-width:1040px;padding:48px 16px 32px;position:relative;z-index:1}
-.glogo{height:42px;width:auto;margin-bottom:26px}
+.glogo{height:28px;width:auto;margin-bottom:22px}
 .gw .big{color:#fff}.gw .hd p{color:rgba(255,255,255,.86)}
 .gw .pnl{border:0;box-shadow:0 18px 48px rgba(0,0,0,.28);padding:22px 26px}
 .gw .foot{color:rgba(255,255,255,.72);margin-top:30px}
