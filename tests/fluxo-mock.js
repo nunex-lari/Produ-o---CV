@@ -4,7 +4,7 @@ let src=fs.readFileSync(require('path').join(__dirname,'..','public','app.js'),'
 // troca o carregamento do SDK pelo mock
 src=src.replace(/const V='10\.12\.2'[\s\S]*?FB=\{\.\.\.A0,\.\.\.A1,\.\.\.A2\};/,'FB=global.MOCK;');
 const els={};
-global.document={getElementById:i=>els[i]||(els[i]={innerHTML:'',textContent:'',value:'',style:{},dataset:{},classList:{add(){},remove(){}}}),querySelector:()=>null,createElement:()=>({classList:{add(){},remove(){}},style:{}}),body:{appendChild(){}},addEventListener(){}};
+global.document={getElementById:i=>els[i]||(els[i]={innerHTML:'',textContent:'',value:'',style:{},dataset:{},classList:{add(){},remove(){}}}),querySelector:()=>null,createElement:()=>({classList:{add(){},remove(){}},style:{},setAttribute(){}}),body:{appendChild(){}},addEventListener(){}};
 global.window=global;global.requestAnimationFrame=f=>setTimeout(f,0);global.confirm=()=>true;
 global.FIREBASE_CONFIG={apiKey:'x'};global.ADMIN_EMAILS=['Chefe@uset.com.br'];
 // ---- mock ----
