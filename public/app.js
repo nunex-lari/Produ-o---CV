@@ -21,7 +21,7 @@ const find=r=>{const e=S.ev.find(x=>x.id==r.e),s=e&&e.stands.find(x=>x.id==r.s);
 const mat=id=>S.mats.find(m=>m.id==id),mname=it=>mat(it.mat)?.name||'Outro',logoName=n=>String(n).replace(/^chapa de\s+/i,'Logo de '),iname=it=>logoName(mname(it)),isUn=it=>mat(it.mat)?.kind=='un',ititle=it=>iname(it)+(it.name?' – '+it.name:'');
 const can=f=>S.me.admin||S.me.funcs.includes(f);
 const pend=()=>S.req.length+S.users.filter(u=>!u.ok&&!ADMINS.includes(String(u.email).toLowerCase())).length;
-function modal(t,h,ok,lbl,danger){$('M').innerHTML=`<div class="mb"><div class="md"><h3>${t}</h3>${h}<div class="err" id="err"></div><div class="row"><button class="b s" onclick="closeM()">Cancelar</button><button class="b${danger?' r':''}" onclick="okM()">${lbl||'Salvar'}</button></div></div></div>`;window.okM=async()=>{const bt=document.querySelector('.md>.row:last-child .b:last-child');try{bt&&(bt.disabled=true);const r=await ok();if(r)$('err').textContent=r;else closeM()}catch(e){console.error(e);$('err').textContent=errMsg(e)}finally{bt&&(bt.disabled=false)}}}
+function modal(t,h,ok,lbl,danger){$('M').innerHTML=`<div class="mb"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mdt" tabindex="-1"><h3 id="mdt">${t}</h3>${h}<div class="err" id="err"></div><div class="row"><button class="b s" onclick="closeM()">Cancelar</button><button class="b${danger?' r':''}" onclick="okM()">${lbl||'Salvar'}</button></div></div></div>`;document.querySelector('.md')?.focus();window.okM=async()=>{const bt=document.querySelector('.md>.row:last-child .b:last-child');try{bt&&(bt.disabled=true);const r=await ok();if(r)$('err').textContent=r;else closeM()}catch(e){console.error(e);$('err').textContent=errMsg(e)}finally{bt&&(bt.disabled=false)}}}
 const closeM=()=>{$('M').innerHTML='';render()};
 const opts=(a,sel)=>a.map((x,i)=>`<option value="${i}" ${i===sel?'selected':''}>${esc(x)}</option>`).join('');
 const HD=(t,d,bk)=>`${bk?`<div class="bk">${bk}</div>`:''}<div class="hd"><h2 class="big t">${t}</h2><div class="vbar"></div><p>${d}</p></div>`;
@@ -244,4 +244,9 @@ function linkLabels(root){root.querySelectorAll('label:not([for])').forEach(l=>{
  if(/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)){if(!f.id)f.id='f'+Math.random().toString(36).slice(2,8);l.htmlFor=f.id}
  else if(f.classList.contains('chips')){f.setAttribute('role','group');f.setAttribute('aria-label',l.textContent.trim())}})}
 if(typeof MutationObserver=='function')['app','M'].forEach(id=>{const r=$(id);new MutationObserver(()=>linkLabels(r)).observe(r,{childList:true,subtree:true})});
+// Com uma janela aberta, o Tab circula só dentro dela (ela só fecha em Cancelar ou Salvar).
+document.addEventListener('keydown',e=>{if(e.key!='Tab')return;const md=document.querySelector('#M .md');if(!md)return;
+ const f=[...md.querySelectorAll('button,input,select,textarea,a[href],[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
+ const a=f[0],z=f[f.length-1],c=document.activeElement;
+ if(!md.contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&(c==a||c==md)){e.preventDefault();z.focus()}else if(!e.shiftKey&&c==z){e.preventDefault();a.focus()}});
 render();
