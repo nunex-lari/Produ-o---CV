@@ -43,7 +43,7 @@ service cloud.firestore {
       let n = request.resource.data.s;
       let st = resource.data.steps;
       let i = request.resource.data.lastStep;
-      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'lastStep', 'updatedAt'])
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'lastStep', 'updatedAt', 'doneBy'])
         && n is list && n.size() == o.size()
         && i is int && i >= 0 && i < st.size()
         && st[i] in get(userPath()).data.funcs
@@ -51,7 +51,17 @@ service cloud.firestore {
         && before(o, 0, i) && before(o, 1, i) && before(o, 2, i) && before(o, 3, i)
         && ((o[i] == 'pend' && n[i] == 'and')
             || (o[i] == 'and' && n[i] in ['feito', 'rec'])
-            || (o[i] == 'pend' && n[i] == 'feito' && st[i] == 'con'));
+            || (o[i] == 'pend' && n[i] == 'feito' && st[i] == 'con'))
+        && doneByOk(i, n);
+    }
+
+    // Registro de quem concluiu a etapa: só a etapa alterada, só no próprio nome e só ao concluir.
+    function doneByOk(i, n) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['doneBy'])
+        || (n[i] == 'feito'
+            && request.resource.data.doneBy is map
+            && request.resource.data.doneBy.diff(resource.data.get('doneBy', {})).affectedKeys().hasOnly([string(i)])
+            && request.resource.data.doneBy[string(i)].uid == request.auth.uid);
     }
 
     // Contas: cada pessoa cria a própria conta (sempre aguardando aprovação). Só o admin aprova, edita ou remove.
