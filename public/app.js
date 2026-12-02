@@ -24,7 +24,7 @@ const pend=()=>S.req.length+S.users.filter(u=>!u.ok&&!ADMINS.includes(String(u.e
 function modal(t,h,ok,lbl,danger){$('M').innerHTML=`<div class="mb"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mdt" tabindex="-1"><h3 id="mdt">${t}</h3>${h}<div class="err" role="alert" id="err"></div><div class="row"><button class="b s" onclick="closeM()">Cancelar</button><button class="b${danger?' r':''}" onclick="okM()">${lbl||'Salvar'}</button></div></div></div>`;document.querySelector('.md')?.focus();window.okM=async()=>{const bt=document.querySelector('.md>.row:last-child .b:last-child');try{bt&&(bt.disabled=true);const r=await ok();if(r)$('err').textContent=r;else closeM()}catch(e){console.error(e);$('err').textContent=errMsg(e)}finally{bt&&(bt.disabled=false)}}}
 const closeM=()=>{$('M').innerHTML='';render()};
 const opts=(a,sel)=>a.map((x,i)=>`<option value="${i}" ${i===sel?'selected':''}>${esc(x)}</option>`).join('');
-const HD=(t,d,bk)=>`${bk?`<div class="bk">${bk}</div>`:''}<div class="hd"><h2 class="big t">${t}</h2><div class="vbar"></div><p>${d}</p></div>`;
+const HD=(t,d,bk)=>`${bk?`<div class="bk">${bk}</div>`:''}<div class="hd"><h1 class="big t">${t}</h1><div class="vbar"></div><p>${d}</p></div>`;
 const BK=(to,txt)=>`<button class="lk" onclick="go('${to}')">← ${txt}</button>`;
 const FOOT='<div class="foot">USET · Painel de Produção · Comunicação Visual</div>';
 const p2=n=>String(n).padStart(2,'0');
