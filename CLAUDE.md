@@ -75,7 +75,7 @@ No cliente, `S.raw` guarda as coleções e `rebuild()` monta `S.ev` aninhado (ev
 Segue o **manual da marca** e o mesmo visual do outro site da empresa (Planejador de Instagram):
 - Verde `#256136`, verde escuro `#1d4f2b`, verde claro `#e6f1e8`, texto `#1f2420`.
 - Fonte **Rajdhani**, títulos em caixa alta.
-- Status: cinza (pendente), amarelo `#c98e00` (em andamento), verde `#2e8b46` (feito), vermelho `#c9372c` (recusado).
+- Status: cinza `#646e66` (pendente), amarelo `#c98e00` com **texto escuro** (em andamento), verde `#2a8040` (feito), vermelho `#c9372c` (recusado). Texto amarelo sobre branco usa `#946900` (`--ant`). Todas as cores escolhidas para ter contraste mínimo de 4,5:1 (WCAG AA).
 - Cabeçalho verde com navegação em pílula (Eventos · Gastos · Admin, só para admins), título grande da tela com barra lateral e frase curta, cartões de números grandes, painéis com faixa de título (`.pnl` / `.pnl-t`), moldura verde (`.grad`) na escolha de função, rodapé.
 - **Sempre modo claro.** As telas de acesso (login, aguardando aprovação, verificar e-mail) têm **fundo verde escuro liso**, logo pequena (28 px) e conteúdo centralizado.
 - Pensado **primeiro para celular** (chão de fábrica). Os admins usam no computador.
