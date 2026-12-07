@@ -33,7 +33,7 @@ function render(){const A=$('app');
  if(S.screen=='ev'&&!S.ev.find(x=>x.id==S.evId))S.screen='home';
  if(S.screen=='st'&&!find({e:S.evId,s:S.stId}).s)S.screen=S.ev.find(x=>x.id==S.evId)?'ev':'home';
  const adm=S.me.admin,sc=S.screen,on=k=>(k=='home'?['home','ev','st'].includes(sc):sc==k)?'on':'';
- A.innerHTML=`<header class="hdr"><div class="top"><img class="logo" alt="USET · ir para Eventos" role="button" tabindex="0" src="${LOGO}" onclick="go('home')"><div class="navc">${adm?`<nav class="nav"><button class="${on('home')}" onclick="go('home')">Eventos</button><button class="${on('gas')}" onclick="go('gas')">Gastos</button><button class="${on('adm')}" onclick="go('adm')">Admin${pend()?`<span class="badge">${pend()}</span>`:''}</button></nav>`:''}</div><div class="user"><small>${esc(S.me.name)}<br>${adm?'Administrador':S.me.funcs.map(f=>FN[f]).join(' · ')}</small><button class="b s sm" onclick="S.me=null;go('login')">Sair</button></div></div></header><main>${{home:homeV,adm:admV,gas:gasV,st:stV,ev:evV}[sc]()}${FOOT}</main>`}
+ A.innerHTML=`<header class="hdr"><div class="top"><img class="logo" alt="USET · ir para Eventos" role="button" tabindex="0" src="${LOGO}" onclick="go('home')"><div class="navc">${adm?`<nav class="nav"><button class="${on('home')}" onclick="go('home')">Eventos</button><button class="${on('gas')}" onclick="go('gas')">Gastos</button><button class="${on('adm')}" onclick="go('adm')">Admin${pend()?`<span class="badge">${pend()}</span>`:''}</button></nav>`:''}</div><div class="user"><small>${esc(S.me.name)}<br>${adm?'Administrador':S.me.funcs.map(f=>FN[f]).join(' · ')}</small>${INST?'<button class="b s sm" onclick="instalar()">Instalar app</button>':''}<button class="b s sm" onclick="S.me=null;go('login')">Sair</button></div></div></header><main>${{home:homeV,adm:admV,gas:gasV,st:stV,ev:evV}[sc]()}${FOOT}</main>`}
 const go=s=>{S.screen=s;render();window.scrollTo&&window.scrollTo(0,0)};
 const GH=`<header class="hdr"><div class="top"><img class="logo" alt="USET" src="${LOGO}"><div class="navc"></div><div class="user"><small style="display:block">Produção · Comunicação Visual</small></div></div></header>`;
 function gateV(){const sc=S.screen,m=S.msg?`<div class="err" role="alert" style="margin-top:10px">${esc(S.msg)}</div>`:'';let b='';
@@ -249,4 +249,11 @@ document.addEventListener('keydown',e=>{if(e.key!='Tab')return;const md=document
  const f=[...md.querySelectorAll('button,input,select,textarea,a[href],[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
  const a=f[0],z=f[f.length-1],c=document.activeElement;
  if(!md.contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&(c==a||c==md)){e.preventDefault();z.focus()}else if(!e.shiftKey&&c==z){e.preventDefault();a.focus()}});
+// Aplicativo instalável: registra o service worker e oferece o botão "Instalar app" quando o navegador permite.
+var INST=null;
+function instalar(){if(!INST)return;INST.prompt();INST.userChoice.finally(()=>{INST=null;render()})}
+if(typeof window.addEventListener=='function'){
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;render()});
+ window.addEventListener('appinstalled',()=>{INST=null;render();toast('Aplicativo instalado.')})}
+if(typeof navigator!='undefined'&&'serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('service worker',e));
 render();

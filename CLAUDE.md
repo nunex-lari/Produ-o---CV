@@ -27,6 +27,9 @@ public/app.js              toda a lógica (script clássico: funções no escopo
                            porque o HTML usa onclick="..." inline)
 public/firebase-config.js  window.FIREBASE_CONFIG + window.ADMIN_EMAILS
 public/favicon.svg
+public/manifest.webmanifest  aplicativo instalável (PWA): nome, cores e ícones
+public/sw.js               service worker: guarda só os arquivos do site (rede primeiro)
+public/icon-*.png, apple-touch-icon.png   ícones do aplicativo
 firestore.rules            permissões (a segurança de verdade fica aqui)
 firebase.json / .firebaserc / firestore.indexes.json
 tests/fluxo-mock.js        teste de ponta a ponta com Firebase falso em memória
@@ -34,6 +37,10 @@ README.md                  passo a passo de implantação para pessoa não técn
 ```
 
 **Testar:** `node tests/fluxo-mock.js`. Ele simula: admin cria conta, verifica o e-mail e os materiais padrão são cadastrados; criação de evento, stand e itens; funcionário se cadastra e é aprovado; avanço de etapas; pedido de refação autorizado; gastos; produção; exclusões em cascata. Rode sempre depois de mexer no `app.js`. Para ver as telas, dá para montar um HTML com o mock embutido e tirar print com Chrome headless.
+
+## Aplicativo (PWA)
+
+O painel é instalável no celular e no computador ("Instalar app" no cabeçalho quando o navegador oferece; no iPhone, Safari → Compartilhar → Adicionar à Tela de Início). O `sw.js` busca sempre a versão nova na rede e só usa a cópia guardada sem internet, então as atualizações continuam aparecendo na hora. Ele **não** guarda dados: tudo continua no Firestore (que já tem cache offline próprio). Se mudar a lista de arquivos do site, atualize `SHELL` e troque o nome `CACHE` no `sw.js`.
 
 ## Modelo de dados (Firestore, coleções planas)
 
