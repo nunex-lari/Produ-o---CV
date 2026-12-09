@@ -48,7 +48,7 @@ O painel é instalável no celular e no computador ("Instalar app" no cabeçalho
 - `events`: `name, seller, pav, date, deadline (YYYY-MM-DD)`
 - `stands`: `eventId, name`
 - `items`: `eventId, standId, name` (= **observação**, opcional), `mat` (id do material), `size` (ex.: `6x2`, `10xPP`), `qty, steps[]` (funções na ordem), `s[]` (status por etapa: `pend|and|feito|rec`), `lastStep, link` (Drive, só `https://`), `extra, m2, sheets` (chapas, uso interno), `doneBy{ "<índice>": {uid,name,at} }`
-- `refs`: refações **autorizadas**, com `eventId, standId, itemId, kind, fn` (etapa), `byUid, by` (nome), `motive, note, item, mat, m2, sheets`
+- `refs`: refações **autorizadas**, com `eventId, standId, itemId, kind, fn` (etapa), `byUid, by` (nome, quem pediu), `resp, respName` (responsável: uid de quem causou, `-` = ninguém; refações antigas não têm o campo), `motive, note, item, mat, m2, sheets`
 - `requests`: pedidos de refação/recusa aguardando o admin: `kind (refacao|recusa), e, s, i, idx, motive, to, note, by, byUid`
 - `materials`: `name, kind (bob|tubo|m2|un), size` (cm da chapa, ex. `100x200`), `cost` (entra nos gastos?), `price` (R$ por m² ou por chapa), `order`
 
@@ -71,8 +71,9 @@ No cliente, `S.raw` guarda as coleções e `rebuild()` monta `S.ev` aninhado (ev
 - **Nomes nos itens:** "Chapa de X" aparece como **"Logo de X"** (`logoName`) nos cartões, no cadastro de item e nos títulos de refação. Em Gastos e em Admin → Materiais continua "Chapa".
 - **Medida PP:** a largura é fixa e a altura é proporcional (`10xPP`). Para lona e adesivo, a altura aproximada é obrigatória para calcular o m².
 - **Exclusão (só admin):** evento, stand e item, sempre com confirmação. A exclusão é em cascata: leva stands, itens, refações e pedidos ligados (as refações apagadas saem dos gastos).
-- **Admin → análises:**
-  - "Produção por funcionário": etapas concluídas (`doneBy`, registrado desde 02/12/2026) e itens finalizados (quem concluiu a última etapa).
+- **Responsável pela refação:** ao autorizar (ou quando o admin pede direto), o admin escolhe quem causou. Vem marcado quem concluiu a etapa para onde o item volta; dá para trocar ou marcar "Ninguém (máquina, arte, cliente)". As refações antigas aparecem em Admin → "Refações sem responsável" e só contam depois de marcadas.
+- **Admin → análises (só admins veem):**
+  - "Produtividade por funcionário": lista única por pessoa com etapas concluídas (detalhe por função), itens finalizados, refações causadas e taxa de refação (causadas ÷ etapas concluídas). Filtros de período (esta semana, semana passada, este mês, mês passado, tudo; semana de segunda a domingo, pela data do `doneBy.at` e do `refs.createdAt`) e de evento. Dados desde 02/12/2026.
   - "Refações por funcionário": quem pediu, motivos e etapas.
   - As duas têm filtro por evento.
 - **Materiais padrão:** são cadastrados sozinhos no primeiro acesso de um admin (`DEFAULT_MATS`). O admin pode criar e editar materiais.
